@@ -2,13 +2,18 @@
 <BuildLog xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <ProjectInfo>
     <Name>SSIS_project</Name>
-    <LastWriteTime>2026-11-09T15:20:40.6347966Z</LastWriteTime>
+    <LastWriteTime>2026-11-09T20:28:49.8816496Z</LastWriteTime>
     <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
   </ProjectInfo>
   <LastBuildInfos>
     <ProjectBuildItemInfo>
       <Name>STG_Load_All.dtsx</Name>
-      <LastWriteTime>2026-11-09T15:25:50.0496113Z</LastWriteTime>
+      <LastWriteTime>2026-11-10T00:54:18.4742838Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>CLEAN_Transform_All.dtsx</Name>
+      <LastWriteTime>2026-11-15T15:10:50.4129759Z</LastWriteTime>
       <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
     </ProjectBuildItemInfo>
   </LastBuildInfos>
