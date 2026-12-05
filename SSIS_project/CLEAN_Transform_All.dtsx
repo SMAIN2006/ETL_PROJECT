@@ -11,8 +11,8 @@
   DTS:LocaleID="14348"
   DTS:ObjectName="CLEAN_Transform_All"
   DTS:PackageType="5"
-  DTS:VersionBuild="67"
-  DTS:VersionGUID="{C95222EC-8032-4D29-8A24-2C630238C388}">
+  DTS:VersionBuild="68"
+  DTS:VersionGUID="{D1C086B1-E0E1-4BA6-85A5-FD97260624E0}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -5586,23 +5586,43 @@
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="190.4,41.6"
+          Size="190,42"
           Id="Package\Load_Clean_Customers"
           TopLeft="270.833318535653,47.6666663351986" />
         <NodeLayout
-          Size="196,41.6"
+          Size="196,42"
           Id="Package\Load_Clean_Geolocation"
           TopLeft="564.999969129762,48.5333329958386" />
         <NodeLayout
-          Size="196,41.6"
+          Size="196,42"
           Id="Package\Load_Clean_order_Items"
           TopLeft="33.3333315120803,116.999999186397" />
         <NodeLayout
-          Size="215.2,41.6"
+          Size="215,42"
           Id="Package\Load_Clean_order_payments"
           TopLeft="292.499984018505,116.999999186397" />
         <NodeLayout
-          Size="164.8,41.6"
+          Size="206,42"
+          Id="Package\Load_Clean_order_reviews"
+          TopLeft="582.499968173605,118.733332507677" />
+        <NodeLayout
+          Size="172,42"
+          Id="Package\Load_Clean_Orders"
+          TopLeft="47.4999974047145,196.733331965274" />
+        <NodeLayout
+          Size="182,42"
+          Id="Package\Load_Clean_Products"
+          TopLeft="304.999983335535,196.733331965274" />
+        <NodeLayout
+          Size="172,42"
+          Id="Package\Load_Clean_Sellers"
+          TopLeft="599.999967217447,194.133331983354" />
+        <NodeLayout
+          Size="188,42"
+          Id="Package\Load_Clean_translation"
+          TopLeft="45.8333308291106,272.133331440952" />
+        <NodeLayout
+          Size="165,42"
           Id="Package\Truncate the cleans tables"
           TopLeft="40.8333311022987,42.4666663713588" />
         <EdgeLayout
@@ -5705,10 +5725,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="205.6,41.6"
-          Id="Package\Load_Clean_order_reviews"
-          TopLeft="582.499968173605,118.733332507677" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
           TopLeft="507.699984018505,138.666665847037">
@@ -5731,10 +5747,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="172,41.6"
-          Id="Package\Load_Clean_Orders"
-          TopLeft="47.4999974047145,196.733331965274" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 5]"
           TopLeft="685.299968173605,160.333332507677">
@@ -5769,10 +5781,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="181.6,41.6"
-          Id="Package\Load_Clean_Products"
-          TopLeft="304.999983335535,196.733331965274" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 6]"
           TopLeft="219.499997404715,217.533331965274">
@@ -5795,10 +5803,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="172,41.6"
-          Id="Package\Load_Clean_Sellers"
-          TopLeft="599.999967217447,194.133331983354" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 7]"
           TopLeft="486.599983335536,216.233331974314">
@@ -5821,10 +5825,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="188,41.6"
-          Id="Package\Load_Clean_translation"
-          TopLeft="45.8333308291106,272.133331440952" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 8]"
           TopLeft="685.999967217447,235.733331983354">
@@ -5866,17 +5866,17 @@
     design-time-name="Package\Load_Clean_Customers">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="171.2,41.6"
+          Size="171,42"
           Id="Package\Load_Clean_Customers\OLE DB Destination"
           TopLeft="306.666649911139,170.733332146075" />
         <NodeLayout
-          Size="152,41.6"
+          Size="152,42"
           Id="Package\Load_Clean_Customers\OLE DB Source"
           TopLeft="314.166649501358,34.666666425599" />
         <NodeLayout
-          Size="152.8,41.6"
+          Size="153,42"
           Id="Package\Load_Clean_Customers\Derived Column"
           TopLeft="314.166649501358,103.133332616157" />
         <EdgeLayout
@@ -5898,9 +5898,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -5922,9 +5920,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -6303,7 +6299,7 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load_Clean_order_reviews\OLE DB Source">
+    design-time-name="Package\Load_Clean_order_reviews\OLE DB Destination">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -6316,7 +6312,7 @@
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load_Clean_order_reviews\OLE DB Destination">
+    design-time-name="Package\Load_Clean_order_reviews\OLE DB Source">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -6559,7 +6555,7 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load_Clean_Sellers\OLE DB Source">
+    design-time-name="Package\Load_Clean_Sellers\OLE DB Destination">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -6572,7 +6568,7 @@
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load_Clean_Sellers\OLE DB Destination">
+    design-time-name="Package\Load_Clean_Sellers\OLE DB Source">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -6623,7 +6619,7 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load_Clean_translation\OLE DB Source">
+    design-time-name="Package\Load_Clean_translation\OLE DB Destination">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -6636,7 +6632,7 @@
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load_Clean_translation\OLE DB Destination">
+    design-time-name="Package\Load_Clean_translation\OLE DB Source">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>

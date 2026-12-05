@@ -11,8 +11,8 @@
   DTS:LocaleID="14348"
   DTS:ObjectName="CLEAN_Transform_All"
   DTS:PackageType="5"
-  DTS:VersionBuild="66"
-  DTS:VersionGUID="{9BFCF0C1-1C71-4AA7-BA0A-73EC5D9ADAED}">
+  DTS:VersionBuild="68"
+  DTS:VersionGUID="{D1C086B1-E0E1-4BA6-85A5-FD97260624E0}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -5495,7 +5495,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{2A0EA23D-BF7E-408A-9FB3-4B8E1CA58148}"
-          SQLTask:SqlStatementSource="TRUNCATE TABLE clean.customers;&#xA;TRUNCATE TABLE clean.geolocation;&#xA;TRUNCATE TABLE clean.order_items;&#xA;TRUNCATE TABLE clean.order_payments;&#xA;TRUNCATE TABLE clean.order_reviews;&#xA;TRUNCATE TABLE clean.orders;&#xA;TRUNCATE TABLE clean.products;&#xA;TRUNCATE TABLE clean.sellers;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="TRUNCATE TABLE clean.customers;&#xA;TRUNCATE TABLE clean.geolocation;&#xA;TRUNCATE TABLE clean.order_items;&#xA;TRUNCATE TABLE clean.order_payments;&#xA;TRUNCATE TABLE clean.order_reviews;&#xA;TRUNCATE TABLE clean.orders;&#xA;TRUNCATE TABLE clean.products;&#xA;TRUNCATE TABLE clean.sellers;&#xA;TRUNCATE TABLE clean.product_category_name_translation;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
@@ -5586,39 +5586,59 @@
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="190.4,41.6"
+          Size="190,42"
           Id="Package\Load_Clean_Customers"
           TopLeft="270.833318535653,47.6666663351986" />
         <NodeLayout
-          Size="196,41.6"
+          Size="196,42"
           Id="Package\Load_Clean_Geolocation"
           TopLeft="564.999969129762,48.5333329958386" />
         <NodeLayout
-          Size="196,41.6"
+          Size="196,42"
           Id="Package\Load_Clean_order_Items"
           TopLeft="33.3333315120803,116.999999186397" />
         <NodeLayout
-          Size="215.2,41.6"
+          Size="215,42"
           Id="Package\Load_Clean_order_payments"
           TopLeft="292.499984018505,116.999999186397" />
         <NodeLayout
-          Size="164.8,41.6"
+          Size="206,42"
+          Id="Package\Load_Clean_order_reviews"
+          TopLeft="582.499968173605,118.733332507677" />
+        <NodeLayout
+          Size="172,42"
+          Id="Package\Load_Clean_Orders"
+          TopLeft="47.4999974047145,196.733331965274" />
+        <NodeLayout
+          Size="182,42"
+          Id="Package\Load_Clean_Products"
+          TopLeft="304.999983335535,196.733331965274" />
+        <NodeLayout
+          Size="172,42"
+          Id="Package\Load_Clean_Sellers"
+          TopLeft="599.999967217447,194.133331983354" />
+        <NodeLayout
+          Size="188,42"
+          Id="Package\Load_Clean_translation"
+          TopLeft="45.8333308291106,272.133331440952" />
+        <NodeLayout
+          Size="165,42"
           Id="Package\Truncate the cleans tables"
-          TopLeft="38.3333312388927,41.5999997107188" />
+          TopLeft="40.8333311022987,42.4666663713588" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="203.133331238893,65.4333330229587">
+          TopLeft="205.633331102299,65.8666663532787">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="67.6999872967608,0"
+              EndConnector="65.1999874333543,0"
               Start="0,0"
-              End="60.1999872967608,0">
+              End="57.6999874333543,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="60.1999872967608,0" />
+                    End="57.6999874333543,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5705,24 +5725,20 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="205.6,41.6"
-          Id="Package\Load_Clean_order_reviews"
-          TopLeft="587.499967900417,117.866665847037" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
-          TopLeft="507.699984018505,138.233332516717">
+          TopLeft="507.699984018505,138.666665847037">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="79.7999838819117,0"
+              EndConnector="74.7999841550997,0"
               Start="0,0"
-              End="72.2999838819117,0">
+              End="67.2999841550997,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="72.2999838819117,0" />
+                    End="67.2999841550997,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5731,36 +5747,32 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="172,41.6"
-          Id="Package\Load_Clean_Orders"
-          TopLeft="47.4999974047145,196.733331965274" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 5]"
-          TopLeft="690.299967900417,159.466665847037">
+          TopLeft="685.299968173605,160.333332507677">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-556.799970495702,37.2666661182377"
+              EndConnector="-551.79997076889,36.3999994575977"
               Start="0,0"
-              End="-556.799970495702,29.7666661182377">
+              End="-551.79997076889,28.8999994575977">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,14.6333330591189" />
+                    End="0,14.1999997287989" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,14.6333330591189"
-                    Point2="0,18.6333330591189"
-                    Point3="-4,18.6333330591189" />
+                    Point1="0,14.1999997287989"
+                    Point2="0,18.1999997287989"
+                    Point3="-4,18.1999997287989" />
                   <mssgle:LineSegment
-                    End="-552.799970495702,18.6333330591189" />
+                    End="-547.79997076889,18.1999997287989" />
                   <mssgle:CubicBezierSegment
-                    Point1="-552.799970495702,18.6333330591189"
-                    Point2="-556.799970495702,18.6333330591189"
-                    Point3="-556.799970495702,22.6333330591189" />
+                    Point1="-547.79997076889,18.1999997287989"
+                    Point2="-551.79997076889,18.1999997287989"
+                    Point3="-551.79997076889,22.1999997287989" />
                   <mssgle:LineSegment
-                    End="-556.799970495702,29.7666661182377" />
+                    End="-551.79997076889,28.8999994575977" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5769,10 +5781,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="181.6,41.6"
-          Id="Package\Load_Clean_Products"
-          TopLeft="304.999983335535,196.733331965274" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 6]"
           TopLeft="219.499997404715,217.533331965274">
@@ -5795,10 +5803,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="172,41.6"
-          Id="Package\Load_Clean_Sellers"
-          TopLeft="599.999967217447,194.133331983354" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 7]"
           TopLeft="486.599983335536,216.233331974314">
@@ -5821,36 +5825,32 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="188,41.6"
-          Id="Package\Load_Clean_translation"
-          TopLeft="78.3333290533889,277.333331404792" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 8]"
           TopLeft="685.999967217447,235.733331983354">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-513.666638164058,41.5999994214376"
+              EndConnector="-546.166636388336,36.3999994575978"
               Start="0,0"
-              End="-513.666638164058,34.0999994214376">
+              End="-546.166636388336,28.8999994575978">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,16.7999997107188" />
+                    End="0,14.1999997287989" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,16.7999997107188"
-                    Point2="0,20.7999997107188"
-                    Point3="-4,20.7999997107188" />
+                    Point1="0,14.1999997287989"
+                    Point2="0,18.1999997287989"
+                    Point3="-4,18.1999997287989" />
                   <mssgle:LineSegment
-                    End="-509.666638164058,20.7999997107188" />
+                    End="-542.166636388336,18.1999997287989" />
                   <mssgle:CubicBezierSegment
-                    Point1="-509.666638164058,20.7999997107188"
-                    Point2="-513.666638164058,20.7999997107188"
-                    Point3="-513.666638164058,24.7999997107188" />
+                    Point1="-542.166636388336,18.1999997287989"
+                    Point2="-546.166636388336,18.1999997287989"
+                    Point3="-546.166636388336,22.1999997287989" />
                   <mssgle:LineSegment
-                    End="-513.666638164058,34.0999994214376" />
+                    End="-546.166636388336,28.8999994575978" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5866,17 +5866,17 @@
     design-time-name="Package\Load_Clean_Customers">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="171.2,41.6"
+          Size="171,42"
           Id="Package\Load_Clean_Customers\OLE DB Destination"
           TopLeft="306.666649911139,170.733332146075" />
         <NodeLayout
-          Size="152,41.6"
+          Size="152,42"
           Id="Package\Load_Clean_Customers\OLE DB Source"
           TopLeft="314.166649501358,34.666666425599" />
         <NodeLayout
-          Size="152.8,41.6"
+          Size="153,42"
           Id="Package\Load_Clean_Customers\Derived Column"
           TopLeft="314.166649501358,103.133332616157" />
         <EdgeLayout
@@ -5898,9 +5898,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -5922,9 +5920,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -6303,7 +6299,7 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load_Clean_order_reviews\OLE DB Source">
+    design-time-name="Package\Load_Clean_order_reviews\OLE DB Destination">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -6316,7 +6312,7 @@
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load_Clean_order_reviews\OLE DB Destination">
+    design-time-name="Package\Load_Clean_order_reviews\OLE DB Source">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -6559,7 +6555,7 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load_Clean_Sellers\OLE DB Source">
+    design-time-name="Package\Load_Clean_Sellers\OLE DB Destination">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -6572,7 +6568,7 @@
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load_Clean_Sellers\OLE DB Destination">
+    design-time-name="Package\Load_Clean_Sellers\OLE DB Source">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -6623,7 +6619,7 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load_Clean_translation\OLE DB Source">
+    design-time-name="Package\Load_Clean_translation\OLE DB Destination">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -6636,7 +6632,7 @@
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load_Clean_translation\OLE DB Destination">
+    design-time-name="Package\Load_Clean_translation\OLE DB Source">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
