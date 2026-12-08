@@ -11,8 +11,8 @@
   DTS:LocaleID="14348"
   DTS:ObjectName="CLEAN_Transform_All"
   DTS:PackageType="5"
-  DTS:VersionBuild="68"
-  DTS:VersionGUID="{D1C086B1-E0E1-4BA6-85A5-FD97260624E0}">
+  DTS:VersionBuild="72"
+  DTS:VersionGUID="{709745F8-BD9C-423F-A14F-F83CF0A1837B}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -1939,48 +1939,48 @@
                   <outputColumns>
                     <outputColumn
                       refId="Package\Load_Clean_order_Items\Derived Column.Outputs[Derived Column Output].Columns[clean_price]"
-                      dataType="decimal"
+                      dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
+                      length="30"
                       lineageId="Package\Load_Clean_order_Items\Derived Column.Outputs[Derived Column Output].Columns[clean_price]"
                       name="clean_price"
-                      scale="2"
                       truncationRowDisposition="FailComponent">
                       <properties>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">(DT_DECIMAL,2)#{Package\Load_Clean_order_Items\OLE DB Source.Outputs[OLE DB Source Output].Columns[price]}</property>
+                          name="Expression">#{Package\Load_Clean_order_Items\OLE DB Source.Outputs[OLE DB Source Output].Columns[price]}</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">(DT_DECIMAL,2)price</property>
+                          name="FriendlyExpression">price</property>
                       </properties>
                     </outputColumn>
                     <outputColumn
                       refId="Package\Load_Clean_order_Items\Derived Column.Outputs[Derived Column Output].Columns[clean_freight_value]"
-                      dataType="decimal"
+                      dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
+                      length="30"
                       lineageId="Package\Load_Clean_order_Items\Derived Column.Outputs[Derived Column Output].Columns[clean_freight_value]"
                       name="clean_freight_value"
-                      scale="2"
                       truncationRowDisposition="FailComponent">
                       <properties>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">(DT_DECIMAL,2)#{Package\Load_Clean_order_Items\OLE DB Source.Outputs[OLE DB Source Output].Columns[freight_value]}</property>
+                          name="Expression">#{Package\Load_Clean_order_Items\OLE DB Source.Outputs[OLE DB Source Output].Columns[freight_value]}</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">(DT_DECIMAL,2)freight_value</property>
+                          name="FriendlyExpression">freight_value</property>
                       </properties>
                     </outputColumn>
                     <outputColumn
@@ -2137,16 +2137,16 @@
                       lineageId="Package\Load_Clean_order_Items\Derived Column.Outputs[Derived Column Output].Columns[clean_shpping_date]" />
                     <inputColumn
                       refId="Package\Load_Clean_order_Items\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[clean_freight_value]"
-                      cachedDataType="decimal"
+                      cachedDataType="wstr"
+                      cachedLength="30"
                       cachedName="clean_freight_value"
-                      cachedScale="2"
                       externalMetadataColumnId="Package\Load_Clean_order_Items\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[freight_value]"
                       lineageId="Package\Load_Clean_order_Items\Derived Column.Outputs[Derived Column Output].Columns[clean_freight_value]" />
                     <inputColumn
                       refId="Package\Load_Clean_order_Items\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[clean_price]"
-                      cachedDataType="decimal"
+                      cachedDataType="wstr"
+                      cachedLength="30"
                       cachedName="clean_price"
-                      cachedScale="2"
                       externalMetadataColumnId="Package\Load_Clean_order_Items\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[price]"
                       lineageId="Package\Load_Clean_order_Items\Derived Column.Outputs[Derived Column Output].Columns[clean_price]" />
                     <inputColumn
@@ -5866,7 +5866,7 @@
     design-time-name="Package\Load_Clean_Customers">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="171,42"
           Id="Package\Load_Clean_Customers\OLE DB Destination"
@@ -5898,7 +5898,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -5920,7 +5922,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -5956,37 +5960,35 @@
     design-time-name="Package\Load_Clean_Geolocation">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="171.2,41.6"
+          Size="171,42"
           Id="Package\Load_Clean_Geolocation\OLE DB Destination"
-          TopLeft="364.999994561076,133.999998003244" />
+          TopLeft="373.999994561076,127.999998003244" />
         <NodeLayout
-          Size="152,41.6"
+          Size="152,42"
           Id="Package\Load_Clean_Geolocation\OLE DB Source"
           TopLeft="375.999994397163,26.9999995976687" />
         <EdgeLayout
           Id="Package\Load_Clean_Geolocation.Paths[OLE DB Source Output]"
-          TopLeft="451.29999447912,68.5999995976687">
+          TopLeft="455.749994479119,68.9999995976687">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,65.3999984055757"
+              EndConnector="0,58.9999984055753"
               Start="0,0"
-              End="0,57.8999984055757">
+              End="0,51.4999984055753">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,57.8999984055757" />
+                    End="0,51.4999984055753" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -6022,17 +6024,17 @@
     design-time-name="Package\Load_Clean_order_Items">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="152,41.6"
+          Size="152,42"
           Id="Package\Load_Clean_order_Items\OLE DB Source"
           TopLeft="378.99999435246,34.9999994784594" />
         <NodeLayout
-          Size="171.2,41.6"
+          Size="171,42"
           Id="Package\Load_Clean_order_Items\OLE DB Destination"
           TopLeft="375.999994397163,185.999997228384" />
         <NodeLayout
-          Size="152.8,41.6"
+          Size="153,42"
           Id="Package\Load_Clean_order_Items\Derived Column"
           TopLeft="379.999994337559,104.999998435378" />
         <EdgeLayout
@@ -6054,9 +6056,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -6078,9 +6078,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -6116,17 +6114,17 @@
     design-time-name="Package\Load_Clean_order_payments">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="171.2,45.6"
+          Size="171,46"
           Id="Package\Load_Clean_order_payments\OLE DB Destination"
           TopLeft="325.999995142222,182.999997273088" />
         <NodeLayout
-          Size="152,41.6"
+          Size="152,42"
           Id="Package\Load_Clean_order_payments\OLE DB Source"
           TopLeft="334.999995008111,42.9999993592501" />
         <NodeLayout
-          Size="152.8,41.6"
+          Size="153,42"
           Id="Package\Load_Clean_order_payments\Derived Column"
           TopLeft="336.999994978309,115.999998271465" />
         <EdgeLayout
@@ -6148,9 +6146,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -6172,9 +6168,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -6212,43 +6206,21 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="152,41.6"
-          Id="Package\Load_Clean_order_reviews\OLE DB Source"
-          TopLeft="395.99999409914,36.999999448657" />
-        <NodeLayout
-          Size="171.2,41.6"
+          Size="171,42"
           Id="Package\Load_Clean_order_reviews\OLE DB Destination"
           TopLeft="390.999994173646,280.999995812774" />
         <NodeLayout
-          Size="153.6,41.6"
-          Id="Package\Load_Clean_order_reviews\Conditional Split"
-          TopLeft="393.999994128943,107.999998390675" />
-        <EdgeLayout
-          Id="Package\Load_Clean_order_reviews.Paths[OLE DB Source Output]"
-          TopLeft="471.399994114041,78.599999448657">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,29.3999989420176"
-              Start="0,0"
-              End="0,21.8999989420176">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,21.8999989420176" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          Size="152,42"
+          Id="Package\Load_Clean_order_reviews\OLE DB Source"
+          TopLeft="395.99999409914,36.999999448657" />
         <NodeLayout
-          Size="164.8,44.8"
+          Size="165,45"
           Id="Package\Load_Clean_order_reviews\Derived Column"
           TopLeft="390.999994173646,186.999997213483" />
+        <NodeLayout
+          Size="154,42"
+          Id="Package\Load_Clean_order_reviews\Conditional Split"
+          TopLeft="393.999994128943,107.999998390675" />
         <EdgeLayout
           Id="Package\Load_Clean_order_reviews.Paths[ValidRows]"
           TopLeft="472.099994151294,149.599998390675">
@@ -6271,6 +6243,28 @@
             <mssgm:EdgeLabel
               BoundingBox="-23.35076171875,10.0754876926541,46.7015234375,9.7490234375"
               RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load_Clean_order_reviews.Paths[OLE DB Source Output]"
+          TopLeft="471.399994114041,78.599999448657">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,29.3999989420176"
+              Start="0,0"
+              End="0,21.8999989420176">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.8999989420176" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -6330,13 +6324,17 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="152,41.6"
+          Size="152,42"
           Id="Package\Load_Clean_Orders\OLE DB Source"
           TopLeft="384.999994263053,53.9999991953373" />
         <NodeLayout
-          Size="152.8,41.6"
+          Size="153,42"
           Id="Package\Load_Clean_Orders\Derived Column"
           TopLeft="385.999994248152,132.999998018146" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Load_Clean_Orders\OLE DB Destination"
+          TopLeft="383.999994277954,223.99999666214" />
         <EdgeLayout
           Id="Package\Load_Clean_Orders.Paths[OLE DB Source Output]"
           TopLeft="461.699994255602,95.5999991953373">
@@ -6359,10 +6357,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="171.2,41.6"
-          Id="Package\Load_Clean_Orders\OLE DB Destination"
-          TopLeft="383.999994277954,223.99999666214" />
         <EdgeLayout
           Id="Package\Load_Clean_Orders.Paths[Derived Column Output]"
           TopLeft="465.999994263053,174.599998018146">
@@ -6418,7 +6412,7 @@
     design-time-name="Package\Load_Clean_Products">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="152,41.6"
           Id="Package\Load_Clean_Products\OLE DB Source"
@@ -6427,6 +6421,10 @@
           Size="152.8,41.6"
           Id="Package\Load_Clean_Products\Derived Column"
           TopLeft="357.999994665384,109.999998360872" />
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\Load_Clean_Products\OLE DB Destination"
+          TopLeft="352.99999473989,190.999997153878" />
         <EdgeLayout
           Id="Package\Load_Clean_Products.Paths[OLE DB Source Output]"
           TopLeft="431.199994710088,75.5999994933605">
@@ -6446,13 +6444,11 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="171.2,41.6"
-          Id="Package\Load_Clean_Products\OLE DB Destination"
-          TopLeft="352.99999473989,190.999997153878" />
         <EdgeLayout
           Id="Package\Load_Clean_Products.Paths[Derived Column Output]"
           TopLeft="436.499994702637,151.599998360872">
@@ -6472,7 +6468,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -6508,7 +6506,7 @@
     design-time-name="Package\Load_Clean_Sellers">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="152,41.6"
           Id="Package\Load_Clean_Sellers\OLE DB Source"
@@ -6548,7 +6546,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -6586,11 +6586,11 @@
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="152,41.6"
+          Size="152,42"
           Id="Package\Load_Clean_translation\OLE DB Source"
           TopLeft="360.999994620681,48.9999992698431" />
         <NodeLayout
-          Size="171.2,41.6"
+          Size="171,42"
           Id="Package\Load_Clean_translation\OLE DB Destination"
           TopLeft="356.999994680285,155.999997675419" />
         <EdgeLayout

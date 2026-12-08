@@ -2,8 +2,6 @@
 
 > Projet académique de Business Intelligence basé sur le dataset public
 > **Brazilian E-Commerce (Olist)**.\
-> **Statut :** ETL et Data Warehouse réalisés. La partie Power BI sera
-> ajoutée ultérieurement.
 
 ------------------------------------------------------------------------
 
@@ -130,13 +128,6 @@ correspondantes.
 
 **Emplacement prévu pour l'image :**
 
-Enregistrer l'image du schéma dans le dépôt avec le chemin suivant :
-
-`docs/images/star_schema.png`
-
-Puis conserver la ligne Markdown ci-dessous pour afficher
-automatiquement le diagramme dans GitHub :
-
 ![Olist Star Schema](docs/images/star_schema.png)
 
 
@@ -209,9 +200,7 @@ réalisées pendant le développement.
 > présentes dans les tables concernées. Vérifier les tâches de
 > préparation avant de relancer le pipeline.
 
-## 9. Partie Power BI --- À compléter
-
-Cette section sera complétée après la réalisation du rapport Power BI.
+## 9. Partie Power BI 
 
 Éléments prévus :
 
@@ -224,27 +213,22 @@ Cette section sera complétée après la réalisation du rapport Power BI.
 
 ### Captures d'écran Power BI
 
-Ajouter les images dans `docs/images/`, puis les référencer ici. Exemple
-:
-
-``` markdown
 ![Power BI Dashboard](docs/images/power_bi_dashboard.png)
-```
 
 ## 10. Organisation suggérée du dépôt
 
 ``` text
-Olist-Data-Warehouse/
+ETL_PROJECT/
 ├── README.md
 ├── Data/
-│   └── Raw_CSV/
 ├── SSIS/
-│   └── Packages/
 │       ├── STG_Load_All.dtsx
 │       ├── CLEAN_Transform_All.dtsx
 │       ├── DWH_Load_Dimensions.dtsx
 │       ├── DWH_Load_Facts.dtsx
 │       └── MASTER_Package.dtsx
+├── PowerBI/
+│       ├── Olist_Dashboard.pbix
 ├── SQL/
 │   ├── Create_Staging_db_Tables.sql
 │   ├── Create_Clean_shema.sql
