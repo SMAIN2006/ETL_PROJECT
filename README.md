@@ -1,246 +1,185 @@
 # Olist E-Commerce Data Warehouse & ETL
 
-> Projet académique de Business Intelligence basé sur le dataset public
-> **Brazilian E-Commerce (Olist)**.\
+> Academic Business Intelligence project based on the public **Brazilian E-Commerce (Olist)** dataset.
 
-------------------------------------------------------------------------
+---
 
-## 1. Présentation du projet
+## 1. Project Overview
 
-L'objectif de ce projet est de construire un processus ETL permettant de
-charger, nettoyer et transformer les données Olist, puis de les
-organiser dans un **Data Warehouse** basé sur un modèle dimensionnel en
-étoile (*Star Schema*).
+The goal of this project is to build an ETL process that loads, cleans and transforms the Olist data, then organizes it into a **Data Warehouse** based on a dimensional **Star Schema** model.
 
-Le Data Warehouse `Olist_DWH` servira ensuite de source de données pour
-les analyses et les tableaux de bord Power BI.
+The `Olist_DWH` Data Warehouse will then serve as the data source for analysis and Power BI dashboards.
 
-## 2. Architecture générale
+## 2. General Architecture
 
-``` text
-9 fichiers CSV Olist
+```text
+9 Olist CSV files
         |
         v
 Olist_Staging
-(Données brutes - schéma stg)
+(Raw data - stg schema)
         |
         v
 CLEAN_Transform_All
-(Nettoyage et transformations)
+(Cleaning and transformations)
         |
         v
-Données Clean
+Clean data
         |
         v
 Olist_DWH
-(Dimensions + table de faits)
+(Dimensions + fact table)
         |
         v
 Power BI
-(À réaliser)
 ```
 
-## 3. Technologies utilisées
+## 3. Technologies Used
 
--   **SQL Server** : stockage des bases de données.
--   **SQL Server Management Studio (SSMS)** : création, administration
-    et validation des bases.
--   **Visual Studio + SQL Server Integration Services (SSIS)** :
-    développement et exécution des packages ETL.
--   **Power BI** : étape de reporting et de visualisation prévue après
-    la réalisation du Data Warehouse.
+- **SQL Server**: database storage.
+- **SQL Server Management Studio (SSMS)**: database creation, administration and validation.
+- **Visual Studio + SQL Server Integration Services (SSIS)**: development and execution of the ETL packages.
+- **Power BI**: reporting and visualization, planned after the Data Warehouse is built.
 
-## 4. Structure des packages SSIS
+## 4. SSIS Package Structure
 
-Les quatre packages développés sont organisés comme suit :
+The project is organized into four packages:
 
-  -----------------------------------------------------------------------
-  Package                             Rôle
-  ----------------------------------- -----------------------------------
-  `STG_Load_All.dtsx`                 Chargement des 9 fichiers CSV dans
-                                      la base `Olist_Staging`.
+| Package | Role |
+|---|---|
+| `STG_Load_All.dtsx` | Loads the 9 CSV files into the `Olist_Staging` database. |
+| `CLEAN_Transform_All.dtsx` | Cleans, converts and prepares the data from Staging. |
+| `DWH_Load_Dimensions.dtsx` | Loads the Data Warehouse dimensions. |
+| `DWH_Load_Facts.dtsx` | Loads `Fact_Sales` with the surrogate keys retrieved by Lookup transformations. |
 
-  `CLEAN_Transform_All.dtsx`          Nettoyage, conversion et
-                                      préparation des données issues du
-                                      Staging.
+### Execution Order
 
-  `DWH_Load_Dimensions.dtsx`          Chargement des dimensions du Data
-                                      Warehouse.
+1. `STG_Load_All.dtsx`
+2. `CLEAN_Transform_All.dtsx`
+3. `DWH_Load_Dimensions.dtsx`
+4. `DWH_Load_Facts.dtsx`
 
-  `DWH_Load_Facts.dtsx`               Chargement de `Fact_Sales` avec les
-                                      clés substituts récupérées par les
-                                      transformations Lookup.
-  -----------------------------------------------------------------------
+`MASTER_Package.dtsx` can be used to orchestrate these four steps in this order, provided it is present and configured in the SSIS project.
 
-### Ordre d'exécution
+## 5. Dimensional Model: Star Schema
 
-1.  `STG_Load_All.dtsx`
-2.  `CLEAN_Transform_All.dtsx`
-3.  `DWH_Load_Dimensions.dtsx`
-4.  `DWH_Load_Facts.dtsx`
+The Data Warehouse contains four dimension tables and one fact table.
 
-Le package `MASTER_Package.dtsx` peut être utilisé pour orchestrer ces
-quatre étapes dans cet ordre, à condition qu'il soit présent et
-configuré dans le projet SSIS.
+### Dimension Tables
 
-## 5. Modèle dimensionnel --- Star Schema
+| Table | Role |
+|---|---|
+| `Dim_Customer` | Descriptive information about customers. |
+| `Dim_Product` | Information about products and their categories. |
+| `Dim_Seller` | Information about sellers. |
+| `Dim_Date` | Calendar information used for time-based analysis. |
 
-Le Data Warehouse contient quatre tables de dimensions et une table de
-faits.
+### Fact Table
 
-### Tables de dimensions
+| Table | Grain | Measures / Information |
+|---|---|---|
+| `Fact_Sales` | One row per order item. | `price`, `freight_value`, `quantity`, order identifiers and foreign keys to the dimensions. |
 
-  -----------------------------------------------------------------------
-  Table                               Rôle
-  ----------------------------------- -----------------------------------
-  `Dim_Customer`                      Informations descriptives sur les
-                                      clients.
+The `customer_key`, `product_key`, `seller_key` and `date_key` columns in `Fact_Sales` are foreign keys to the corresponding dimensions.
 
-  `Dim_Product`                       Informations sur les produits et
-                                      leurs catégories.
-
-  `Dim_Seller`                        Informations sur les vendeurs.
-
-  `Dim_Date`                          Informations calendaires utilisées
-                                      pour l'analyse temporelle.
-  -----------------------------------------------------------------------
-
-### Table de faits
-
-  -----------------------------------------------------------------------
-  Table                   Grain                   Mesures / informations
-  ----------------------- ----------------------- -----------------------
-  `Fact_Sales`            Une ligne par article   `price`,
-                          de commande (*order     `freight_value`,
-                          item*).                 `quantity`,
-                                                  identifiants de
-                                                  commande et clés
-                                                  étrangères vers les
-                                                  dimensions.
-
-  -----------------------------------------------------------------------
-
-Les colonnes `customer_key`, `product_key`, `seller_key` et `date_key`
-de `Fact_Sales` sont des clés étrangères vers les dimensions
-correspondantes.
-
-### Diagramme du Star Schema
-
-**Emplacement prévu pour l'image :**
+### Star Schema Diagram
 
 ![Olist Star Schema](docs/images/star_schema.png)
 
+## 6. Lookup Transformations
 
-## 6. Principe des transformations Lookup
+In `DWH_Load_Facts.dtsx`, Lookup transformations retrieve the dimension surrogate keys using the business keys found in the source data.
 
-Dans le package `DWH_Load_Facts.dtsx`, les transformations Lookup
-permettent de retrouver les clés substituts des dimensions à partir des
-clés métier présentes dans les données sources.
+| Lookup | Business Key | Retrieved Key |
+|---|---|---|
+| Customer | `customer_id` | `customer_key` |
+| Product | `product_id` | `product_key` |
+| Seller | `seller_id` | `seller_key` |
+| Date | `purchase_date` | `date_key` |
 
-  Lookup     Clé métier recherchée   Clé récupérée
-  ---------- ----------------------- ----------------
-  Customer   `customer_id`           `customer_key`
-  Product    `product_id`            `product_key`
-  Seller     `seller_id`             `seller_key`
-  Date       `purchase_date`         `date_key`
+The retrieved keys are added to the data rows before they are inserted into `Fact_Sales`. Rows with no match should be checked and handled separately to avoid inserting invalid foreign keys.
 
-Les clés récupérées sont ajoutées aux lignes de données avant leur
-insertion dans `Fact_Sales`. Les lignes sans correspondance doivent être
-contrôlées et traitées séparément afin d'éviter l'insertion de clés
-étrangères invalides.
+## 7. Validation Results
 
-## 7. Résultats de validation
+The following row counts were observed after loading the Data Warehouse:
 
-Les comptages suivants ont été observés après le chargement du Data
-Warehouse :
+| Table | Row Count |
+|---|---:|
+| `Dim_Customer` | 99,441 |
+| `Dim_Product` | 32,951 |
+| `Dim_Seller` | 3,095 |
+| `Dim_Date` | 774 |
+| `Fact_Sales` | 112,650 |
 
-  Table              Nombre de lignes
-  ---------------- ------------------
-  `Dim_Customer`               99 441
-  `Dim_Product`                32 951
-  `Dim_Seller`                  3 095
-  `Dim_Date`                      774
-  `Fact_Sales`                112 650
+The checks performed on `Fact_Sales` also returned:
 
-Les contrôles effectués sur `Fact_Sales` ont également retourné :
+- Duplicates on the `(order_id, order_item_id)` combination: **0**
+- Customers with no match in `Dim_Customer`: **0**
+- Negative prices or freight values: **0**
+- Rows with a missing foreign key among the four keys checked: **0**
 
--   Doublons sur la combinaison `(order_id, order_item_id)` : **0**
--   Clients sans correspondance dans `Dim_Customer` : **0**
--   Prix ou frais de livraison négatifs : **0**
--   Lignes avec une clé étrangère manquante parmi les quatre clés
-    vérifiées : **0**
+These results come from the executions and validation queries run during development.
 
-Ces résultats correspondent aux exécutions et requêtes de validation
-réalisées pendant le développement.
+## 8. Prerequisites and Execution
 
-## 8. Prérequis et exécution
+### Prerequisites
 
-### Prérequis
+- SQL Server and SSMS installed.
+- Visual Studio with the **SQL Server Integration Services Projects** extension.
+- The 9 Olist CSV files available in the path configured in the Flat File Connections.
+- The required databases and tables created before running the packages.
 
--   SQL Server et SSMS installés.
--   Visual Studio avec l'extension **SQL Server Integration Services
-    Projects**.
--   Les 9 fichiers CSV Olist disponibles dans le chemin configuré dans
-    les Flat File Connections.
--   Les bases et tables nécessaires créées avant l'exécution des
-    packages.
+### Execution
 
-### Exécution
+1. Open the SSIS solution in Visual Studio.
+2. Check the CSV file paths and the SQL Server database connections.
+3. Check that the Staging, Clean and DWH tables exist.
+4. Run the packages in the order given in section 4, or run the Master Package if it is configured.
+5. Check the loaded volumes and data quality rules in SSMS.
 
-1.  Ouvrir la solution SSIS dans Visual Studio.
-2.  Vérifier les chemins des fichiers CSV et les connexions aux bases
-    SQL Server.
-3.  Vérifier que les tables Staging, Clean et DWH existent.
-4.  Exécuter les packages dans l'ordre indiqué dans la section 4, ou
-    lancer le Master Package s'il est configuré.
-5.  Contrôler les volumes chargés et les règles de qualité dans SSMS.
+> **Warning:** if the packages use `TRUNCATE TABLE` or a full reload, running them again will replace the data already in the affected tables. Check the preparation tasks before rerunning the pipeline.
 
-> **Attention :** si les packages utilisent `TRUNCATE TABLE` ou un
-> rechargement complet, leur réexécution remplace les données déjà
-> présentes dans les tables concernées. Vérifier les tâches de
-> préparation avant de relancer le pipeline.
+## 9. Power BI
 
-## 9. Partie Power BI 
+Planned items:
 
-Éléments prévus :
+- Connect Power BI to the `Olist_DWH` database.
+- Import the dimensions and `Fact_Sales`.
+- Check and configure the model relationships.
+- Create DAX measures and KPIs.
+- Create report pages and visualizations.
+- Add screenshots of the final dashboard.
 
--   Connexion de Power BI à la base `Olist_DWH`.
--   Importation des dimensions et de `Fact_Sales`.
--   Vérification et configuration des relations du modèle.
--   Création des mesures DAX et des indicateurs KPI.
--   Création des pages de rapport et des visualisations.
--   Ajout de captures d'écran du Dashboard final.
-
-### Captures d'écran Power BI
+### Power BI Screenshots
 
 ![Power BI Dashboard](docs/images/power_bi_dashboard.png)
 
-## 10. Organisation suggérée du dépôt
+## 10. Suggested Repository Structure
 
-``` text
+```text
 ETL_PROJECT/
 ├── README.md
 ├── Data/
 ├── SSIS/
-│       ├── STG_Load_All.dtsx
-│       ├── CLEAN_Transform_All.dtsx
-│       ├── DWH_Load_Dimensions.dtsx
-│       ├── DWH_Load_Facts.dtsx
-│       └── MASTER_Package.dtsx
+│   ├── STG_Load_All.dtsx
+│   ├── CLEAN_Transform_All.dtsx
+│   ├── DWH_Load_Dimensions.dtsx
+│   ├── DWH_Load_Facts.dtsx
+│   └── MASTER_Package.dtsx
 ├── PowerBI/
-│       ├── Olist_Dashboard.pbix
+│   └── Olist_Dashboard.pbix
 ├── SQL/
 │   ├── Create_Staging_db_Tables.sql
-│   ├── Create_Clean_shema.sql
-│   ├── Create_DWH_Tables.sql
+│   ├── Create_Clean_schema.sql
+│   └── Create_DWH_Tables.sql
 └── docs/
     └── images/
         ├── star_schema.png
         └── power_bi_dashboard.png
 ```
 
-------------------------------------------------------------------------
+---
 
-## Auteur
+## Author
 
-ILYAS SMAIN --- Olist E-Commerce Data Warehouse & ETL.
+**ILYAS SMAIN**: Olist E-Commerce Data Warehouse & ETL
